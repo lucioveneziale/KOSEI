@@ -241,6 +241,78 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:10px}
 .send:hover{background:var(--lemon);transform:translateY(-2px)}
 .sent{border:1px solid var(--lemon);border-radius:14px;padding:16px 18px;color:var(--lemon);font-size:.92rem}
 
+/* sistema informativo (dentro de #contacto) */
+.sysinfo{--rule:rgba(246,245,241,.16);display:grid;gap:clamp(56px,8vw,104px);margin-top:clamp(40px,6vw,80px);padding-bottom:clamp(56px,8vw,104px);border-bottom:1px solid var(--rule)}
+.sysinfo .sheet-top{margin-bottom:18px;padding-bottom:12px;border-bottom:1px dashed var(--rule)}
+.si-h{margin:0 0 20px;font-size:clamp(2rem,4.6vw,4rem);line-height:.98;letter-spacing:-.045em;font-weight:500;text-wrap:balance}
+.si-h em{font-weight:300}
+.si-lead{margin:0;max-width:62ch;font-size:clamp(1rem,1.3vw,1.12rem);color:#d9d4cd}
+.si-hint{margin-top:28px}
+.si-ico{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.si-sprite .ac{stroke:var(--red)}
+.si-sprite .acf{fill:var(--red);stroke:none}
+/* planes */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start;margin-top:14px}
+@media (max-width:900px){.plans{grid-template-columns:1fr}}
+.plan{border:1px solid var(--rule);background:rgba(246,245,241,.03);transition:border-color .3s,background .3s}
+.plan:hover,.plan.is-open{border-color:rgba(246,245,241,.42);background:rgba(246,245,241,.055)}
+.plan-h{margin:0;font:inherit}
+.plan-btn{width:100%;display:grid;gap:10px;padding:20px 20px 18px;background:none;border:0;text-align:left;cursor:pointer;color:var(--paper)}
+.plan-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.plan-tog{position:relative;width:28px;height:28px;border:1px solid var(--rule);border-radius:50%;display:grid;place-items:center;transition:transform .45s var(--ease),border-color .3s}
+.plan-tog svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.5}
+.plan.is-open .plan-tog{transform:rotate(45deg);border-color:var(--paper)}
+.plan.is-pinned .plan-tog::after{content:"";position:absolute;right:-3px;top:-3px;width:7px;height:7px;background:var(--red)}
+.plan-name{display:block;font-family:var(--f-display);font-size:clamp(2.2rem,3.6vw,3.3rem);font-weight:500;line-height:.95;letter-spacing:-.05em}
+.plan-price{display:flex;align-items:baseline;gap:8px}
+.plan-price b{font-size:clamp(2.6rem,4.4vw,3.9rem);font-weight:600;line-height:.9;letter-spacing:-.05em}
+.plan-hook{display:block;font-size:1rem;color:#d9d4cd}
+.plan-hook em{font-weight:300}
+.plan-ascii{display:block;width:100%;height:66px;margin-top:6px;border-top:1px dashed var(--rule)}
+.plan-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.plan-panel>div{min-height:0;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .5s}
+.plan.is-open .plan-panel{grid-template-rows:1fr}
+.plan.is-open .plan-panel>div{opacity:1;visibility:visible;transition:opacity .4s .12s,visibility 0s}
+.plan-body{padding:4px 20px 22px;display:grid;gap:16px}
+.plan-body p{margin:0;font-size:.92rem;color:#d9d4cd}
+.terms{margin:0;display:grid}
+.terms div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding-block:10px;border-top:1px solid var(--rule);font-size:.88rem}
+.terms dt{margin:0;display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:center}
+.terms dt small{display:block;font-size:.76rem;color:#a8a19a}
+.terms dd{margin:0;font-weight:600;white-space:nowrap;text-align:right}
+/* programa */
+.agenda{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--rule)}
+.agenda li{position:relative;display:flex;flex-direction:column;gap:10px;padding:22px 18px 0 0}
+.agenda li::before{content:"";position:absolute;left:0;top:-4px;width:7px;height:7px;background:var(--paper)}
+.agenda .si-ico{width:30px;height:30px}
+.agenda h4{margin:0;font-size:1.08rem;font-weight:600;letter-spacing:-.01em}
+.agenda p{margin:0;font-size:.88rem;color:#d9d4cd}
+.who{align-self:flex-start;border:1px solid var(--rule);border-radius:99px;padding:.2rem .6rem}
+.mark{display:flex;gap:8px;align-items:flex-start;margin-top:2px;font-size:.82rem;color:var(--paper)}
+.mark::before{content:"";flex:none;width:8px;height:8px;margin-top:.35em;background:var(--red)}
+@media (max-width:900px){
+  .agenda{grid-template-columns:1fr;border-top:0;border-left:1px solid var(--rule);padding-left:22px}
+  .agenda li{padding:0 0 28px}
+  .agenda li::before{left:-26px;top:6px}
+}
+/* datos prácticos */
+.practical{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);margin-top:14px}
+@media (max-width:860px){.practical{grid-template-columns:1fr}}
+.hours{display:flex;gap:16px;align-items:flex-start;padding-top:16px;border-top:1px solid var(--rule)}
+.hours .si-ico{width:40px;height:40px}
+.hours p{margin:0;font-size:clamp(1.5rem,2.6vw,2.2rem);line-height:1.08;letter-spacing:-.03em}
+.hours p em{font-weight:300}
+.pay{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));border-top:1px solid var(--rule)}
+.pay li{display:flex;gap:12px;align-items:center;padding:14px 12px 14px 0;border-bottom:1px solid var(--rule);font-size:.98rem}
+/* señalética */
+.signs{display:grid;gap:22px;margin-top:clamp(40px,5vw,64px)}
+.sign-group{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:640px){.sign-group{grid-template-columns:1fr}}
+.sign-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.sign-list li{display:grid;justify-items:center;gap:10px;padding:16px 8px 12px;border:1px dashed var(--rule);text-align:center;font-size:.8rem}
+.sign-list .si-ico{width:34px;height:34px}
+.sign-list .mono{font-size:.62rem;color:#a8a19a}
+
 /* footer */
 footer{background:var(--ink);color:var(--paper);padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
 @media (max-width:760px){footer{padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}}
@@ -432,13 +504,158 @@ dialog[open]{animation:pop .45s var(--ease)}
   <div class="wrap">
     <span class="mono muted" data-scramble>Individualidad como principio</span>
     <h2 class="contact-big" id="t-con">Hablemos<span>.</span></h2>
+    <!-- Sistema informativo: planes, programa, horario y pagos, señalética -->
+    <svg class="si-sprite" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <symbol id="p-cuestionario" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="1.5"/><path d="M8.5 10h7M8.5 13.5h7M8.5 17h4"/><rect class="acf" x="9" y="2.5" width="6" height="3" rx=".5"/></symbol>
+      <symbol id="p-llamada" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.8 4.5-2.1 1.4a10.5 10.5 0 0 0 5.4 5.4l1.4-2.1 4.5 1.8v3a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z"/><path class="ac" d="M15 3.5a5.5 5.5 0 0 1 5.5 5.5"/></symbol>
+      <symbol id="p-exploracion" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.2 15.2 5.3 5.3"/><path class="acf" d="M10.5 7.2c.3 2.1.9 2.7 3 3.3-2.1.6-2.7 1.2-3 3.3-.3-2.1-.9-2.7-3-3.3 2.1-.6 2.7-1.2 3-3.3z"/></symbol>
+      <symbol id="p-entrega" viewBox="0 0 24 24"><path d="M3.5 7.5 12 3.5l8.5 4v9L12 20.5l-8.5-4z"/><path d="M3.5 7.5 12 11.5l8.5-4M12 11.5v9"/><path class="ac" d="m7.8 5.5 8.4 4"/></symbol>
+      <symbol id="p-sena" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17"/><path class="acf" d="M12 5.5a6.5 6.5 0 0 0 0 13z"/></symbol>
+      <symbol id="p-correccion" viewBox="0 0 24 24"><path d="m4.5 19.5 1-4.2L16 4.8l3.2 3.2L8.7 18.5z"/><path class="ac" d="m13.8 7 3.2 3.2"/><path d="M13 20h6.5"/></symbol>
+      <symbol id="p-recargo" viewBox="0 0 24 24"><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/><path class="ac" d="M18.5 5.5 5.5 18.5"/></symbol>
+      <symbol id="p-horario" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/><circle class="acf" cx="12" cy="12" r="1.3"/></symbol>
+      <symbol id="p-credito" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="M3 10h18"/><rect class="acf" x="6" y="13" width="4" height="2.2" rx=".4"/></symbol>
+      <symbol id="p-debito" viewBox="0 0 24 24"><rect x="3" y="4.5" width="15" height="10" rx="1.5"/><path d="M3 8.5h15"/><path class="ac" d="M12 19h8.5M18 16.5l2.5 2.5-2.5 2.5"/></symbol>
+      <symbol id="p-bitcoin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M10 7.8v8.4M10 7.8h2.8a2 2 0 0 1 0 4H10m0 0h3.2a2.2 2.2 0 0 1 0 4.4H10"/><path class="ac" d="M11 6.3v1.5M13 6.3v1.5M11 16.2v1.5M13 16.2v1.5"/></symbol>
+      <symbol id="p-efectivo" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="1.2"/><path d="M6 10v4M18 10v4"/><circle class="acf" cx="12" cy="12" r="2.4"/></symbol>
+      <symbol id="p-transferencia" viewBox="0 0 24 24"><path d="M4 8.5h14M15 5.5l3 3-3 3"/><path class="ac" d="M20 15.5H6M9 12.5l-3 3 3 3"/></symbol>
+    </svg>
+
+    <div class="sysinfo" id="sistema">
+      <section aria-labelledby="t-planes">
+        <div class="sheet-top mono muted"><span data-scramble>Sistema informativo / planes</span><span>Hoja 01 de 03</span></div>
+        <h3 class="si-h" id="t-planes">Resultados únicos, <em>con alma y tacto.</em></h3>
+        <p class="si-lead">Kosei no es gestión de redes sociales ni un estudio de rediseño de marcas. Trabajamos de forma intuitiva con cada cliente: exploramos tu concepto hasta llegar a su núcleo y, si la idea es débil, la reforzamos. Con cuestionarios y charlas adaptamos conceptos y te orientamos hacia lo que mejor se acomode a tu idea. Al final, te entregamos las herramientas para que escales de forma autónoma.</p>
+        <p class="si-hint mono muted">Tres planes, del más básico al más completo. Abrí cada uno para ver qué incluye.</p>
+        <div class="plans">
+          <article class="plan" data-density=".45">
+            <h4 class="plan-h"><button class="plan-btn" type="button" id="plan-1-btn" aria-expanded="false" aria-controls="plan-1">
+              <span class="plan-top"><span class="mono muted">Plan 01</span><span class="plan-tog" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1v10M1 6h10"/></svg></span></span>
+              <span class="plan-name">Orientación</span>
+              <span class="plan-price"><b>50</b><span class="mono">USD</span></span>
+              <span class="plan-hook">Lo que ya tenés, <em>mejor orientado.</em></span>
+              <canvas class="plan-ascii" aria-hidden="true"></canvas>
+            </button></h4>
+            <div class="plan-panel" id="plan-1" role="region" aria-labelledby="plan-1-btn"><div><div class="plan-body">
+              <p>Orientamos tu identidad visual a partir de lo que ya tenés. Es solo para algunas publicaciones de redes sociales y no incluye creación de contenido nuevo.</p>
+              <dl class="terms">
+                <div><dt><svg class="si-ico" aria-hidden="true"><use href="#p-sena"/></svg><span>Seña 50 %<small>Al inicio</small></span></dt><dd>USD 25</dd></div>
+                <div><dt><svg class="si-ico" aria-hidden="true"><use href="#p-sena"/></svg><span>Saldo 50 %<small>Al confirmar el trabajo a entregar</small></span></dt><dd>USD 25</dd></div>
+                <div><dt><svg class="si-ico" aria-hidden="true"><use href="#p-correccion"/></svg><span>Correcciones<small>Hasta 2 incluidas</small></span></dt><dd>Sin cargo</dd></div>
+                <div><dt><svg class="si-ico" aria-hidden="true"><use href="#p-recargo"/></svg><span>Desde la 3.ª corrección<small>Recargo del 20 % del total</small></span></dt><dd>USD 10</dd></div>
+              </dl>
+            </div></div></div>
+          </article>
+          <article class="plan" data-density=".75">
+            <h4 class="plan-h"><button class="plan-btn" type="button" id="plan-2-btn" aria-expanded="false" aria-controls="plan-2">
+              <span class="plan-top"><span class="mono muted">Plan 02</span><span class="plan-tog" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1v10M1 6h10"/></svg></span></span>
+              <span class="plan-name">Personalizado</span>
+              <span class="plan-price"><b>150</b><span class="mono">USD</span></span>
+              <span class="plan-hook">Tu marca, <em>a su máximo potencial.</em></span>
+              <canvas class="plan-ascii" aria-hidden="true"></canvas>
+            </button></h4>
+            <div class="plan-panel" id="plan-2" role="region" aria-labelledby="plan-2-btn"><div><div class="plan-body">
+              <p>Cuestionario y llamadas. Partimos de lo que ya tenés y lo llevamos a su máximo potencial, con mínimas correcciones.</p>
+              <dl class="terms">
+                <div><dt><svg class="si-ico" aria-hidden="true"><use href="#p-sena"/></svg><span>Seña 50 %<small>Al inicio</small></span></dt><dd>USD 75</dd></div>
+                <div><dt><svg class="si-ico" aria-hidden="true"><use href="#p-sena"/></svg><span>Saldo 50 %<small>Al confirmar el trabajo a entregar</small></span></dt><dd>USD 75</dd></div>
+                <div><dt><svg class="si-ico" aria-hidden="true"><use href="#p-correccion"/></svg><span>Correcciones<small>Hasta 2 incluidas</small></span></dt><dd>Sin cargo</dd></div>
+                <div><dt><svg class="si-ico" aria-hidden="true"><use href="#p-recargo"/></svg><span>Desde la 3.ª corrección<small>Recargo del 20 % del total</small></span></dt><dd>USD 30</dd></div>
+              </dl>
+            </div></div></div>
+          </article>
+          <article class="plan" data-density="1.15">
+            <h4 class="plan-h"><button class="plan-btn" type="button" id="plan-3-btn" aria-expanded="false" aria-controls="plan-3">
+              <span class="plan-top"><span class="mono muted">Plan 03</span><span class="plan-tog" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1v10M1 6h10"/></svg></span></span>
+              <span class="plan-name">Completo</span>
+              <span class="plan-price"><b>400</b><span class="mono">USD</span></span>
+              <span class="plan-hook">Un giro <em>de 180°.</em></span>
+              <canvas class="plan-ascii" aria-hidden="true"></canvas>
+            </button></h4>
+            <div class="plan-panel" id="plan-3" role="region" aria-labelledby="plan-3-btn"><div><div class="plan-body">
+              <p>Cuestionarios y llamadas. Libertad total para explorar tu concepto al máximo e incluso transformar tu marca o idea con un giro de 180° para que explote.</p>
+              <dl class="terms">
+                <div><dt><svg class="si-ico" aria-hidden="true"><use href="#p-sena"/></svg><span>Seña 50 %<small>Al inicio</small></span></dt><dd>USD 200</dd></div>
+                <div><dt><svg class="si-ico" aria-hidden="true"><use href="#p-sena"/></svg><span>Saldo 50 %<small>Al confirmar el trabajo a entregar</small></span></dt><dd>USD 200</dd></div>
+                <div><dt><svg class="si-ico" aria-hidden="true"><use href="#p-correccion"/></svg><span>Correcciones<small>Hasta 2 incluidas</small></span></dt><dd>Sin cargo</dd></div>
+                <div><dt><svg class="si-ico" aria-hidden="true"><use href="#p-recargo"/></svg><span>Desde la 3.ª corrección<small>Recargo del 20 % del total</small></span></dt><dd>USD 80</dd></div>
+              </dl>
+            </div></div></div>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="t-programa">
+        <div class="sheet-top mono muted"><span data-scramble>Sistema informativo / programa</span><span>Hoja 02 de 03</span></div>
+        <h3 class="si-h" id="t-programa">Cómo es <em>trabajar juntos.</em></h3>
+        <ol class="agenda">
+          <li><svg class="si-ico" aria-hidden="true"><use href="#p-cuestionario"/></svg><span class="who mono">Vos</span><h4>Cuestionario</h4><p>Respondés preguntas sobre tu marca o tu idea. Es el punto de partida.</p><span class="mark">Seña del 50 % al inicio</span></li>
+          <li><svg class="si-ico" aria-hidden="true"><use href="#p-llamada"/></svg><span class="who mono">Juntos</span><h4>Llamadas personales</h4><p>Charlamos para adaptar el concepto y orientarte hacia lo que mejor se acomode a tu idea.</p></li>
+          <li><svg class="si-ico" aria-hidden="true"><use href="#p-exploracion"/></svg><span class="who mono">Kosei</span><h4>Exploración visual</h4><p>Exploramos hasta llegar al núcleo de tu concepto. Si la idea es débil, la reforzamos.</p></li>
+          <li><svg class="si-ico" aria-hidden="true"><use href="#p-sena"/></svg><span class="who mono">Juntos</span><h4>Confirmación del trabajo</h4><p>Después de la exploración y las llamadas, confirmamos qué se va a entregar.</p><span class="mark">Saldo del 50 % al confirmar</span></li>
+          <li><svg class="si-ico" aria-hidden="true"><use href="#p-entrega"/></svg><span class="who mono">Kosei</span><h4>Entrega de herramientas</h4><p>Te entregamos las herramientas para que tu marca escale de forma autónoma.</p><span class="mark">Hasta 2 correcciones incluidas; desde la 3.ª, recargo del 20 %</span></li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="t-datos">
+        <div class="sheet-top mono muted"><span data-scramble>Sistema informativo / datos</span><span>Hoja 03 de 03</span></div>
+        <h3 class="si-h" id="t-datos">Horario y <em>formas de pago.</em></h3>
+        <div class="practical">
+          <div>
+            <p class="mono muted" style="margin:0 0 10px">Horario</p>
+            <div class="hours"><svg class="si-ico" aria-hidden="true"><use href="#p-horario"/></svg><p>Lunes a viernes, <em>10 a 18 h</em></p></div>
+          </div>
+          <div>
+            <p class="mono muted" style="margin:0 0 10px">Medios de pago</p>
+            <ul class="pay">
+              <li><svg class="si-ico" aria-hidden="true"><use href="#p-credito"/></svg>Tarjeta de crédito</li>
+              <li><svg class="si-ico" aria-hidden="true"><use href="#p-debito"/></svg>Tarjeta de débito</li>
+              <li><svg class="si-ico" aria-hidden="true"><use href="#p-bitcoin"/></svg>Bitcoin</li>
+              <li><svg class="si-ico" aria-hidden="true"><use href="#p-efectivo"/></svg>Efectivo</li>
+              <li><svg class="si-ico" aria-hidden="true"><use href="#p-transferencia"/></svg>Transferencia bancaria</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="signs" aria-label="Señalética del sistema" role="group">
+          <div class="sign-group">
+            <p class="mono muted" style="margin:0">01 / Proceso</p>
+            <ul class="sign-list">
+              <li><svg class="si-ico" aria-hidden="true"><use href="#p-cuestionario"/></svg>Cuestionario<span class="mono">01.1</span></li>
+              <li><svg class="si-ico" aria-hidden="true"><use href="#p-llamada"/></svg>Llamada<span class="mono">01.2</span></li>
+              <li><svg class="si-ico" aria-hidden="true"><use href="#p-exploracion"/></svg>Exploración<span class="mono">01.3</span></li>
+              <li><svg class="si-ico" aria-hidden="true"><use href="#p-entrega"/></svg>Entrega<span class="mono">01.4</span></li>
+            </ul>
+          </div>
+          <div class="sign-group">
+            <p class="mono muted" style="margin:0">02 / Condiciones</p>
+            <ul class="sign-list">
+              <li><svg class="si-ico" aria-hidden="true"><use href="#p-sena"/></svg>Seña y saldo<span class="mono">02.1</span></li>
+              <li><svg class="si-ico" aria-hidden="true"><use href="#p-correccion"/></svg>Corrección<span class="mono">02.2</span></li>
+              <li><svg class="si-ico" aria-hidden="true"><use href="#p-recargo"/></svg>Recargo<span class="mono">02.3</span></li>
+              <li><svg class="si-ico" aria-hidden="true"><use href="#p-horario"/></svg>Horario<span class="mono">02.4</span></li>
+            </ul>
+          </div>
+          <div class="sign-group">
+            <p class="mono muted" style="margin:0">03 / Pagos</p>
+            <ul class="sign-list">
+              <li><svg class="si-ico" aria-hidden="true"><use href="#p-credito"/></svg>Crédito<span class="mono">03.1</span></li>
+              <li><svg class="si-ico" aria-hidden="true"><use href="#p-debito"/></svg>Débito<span class="mono">03.2</span></li>
+              <li><svg class="si-ico" aria-hidden="true"><use href="#p-bitcoin"/></svg>Bitcoin<span class="mono">03.3</span></li>
+              <li><svg class="si-ico" aria-hidden="true"><use href="#p-efectivo"/></svg>Efectivo<span class="mono">03.4</span></li>
+              <li><svg class="si-ico" aria-hidden="true"><use href="#p-transferencia"/></svg>Transferencia<span class="mono">03.5</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
     <div class="contact-grid">
       <div class="info">
         <div class="info-row"><span class="mono muted">Email</span><span class="v" id="mail">hola@kosei.estudio</span><button class="copy" type="button" data-copy="hola@kosei.estudio">Copiar</button></div>
         <div class="info-row"><span class="mono muted">Instagram</span><span class="v">@kosei.estudio</span><button class="copy" type="button" data-copy="@kosei.estudio">Copiar</button></div>
         <div class="info-row"><span class="mono muted">Behance</span><span class="v">/koseiestudio</span><span></span></div>
         <div class="info-row"><span class="mono muted">Estudio</span><span class="v">Gorriti 4820, Palermo, Buenos Aires</span><span></span></div>
-        <div class="info-row"><span class="mono muted">Horario</span><span class="v">Lunes a viernes, 10 a 18 h</span><span></span></div>
       </div>
       <form id="form" novalidate>
         <div class="f2">
@@ -767,6 +984,100 @@ document.fonts?.ready.then(resize);
 resize(); onScroll(); activeSec();
 if(!reduce) requestAnimationFrame(heroLoop);
 requestAnimationFrame(marquee);
+})();
+</script>
+<script>
+/* ---------- sistema informativo: tarjetas de planes ---------- */
+(()=>{
+const root=document.getElementById('sistema'); if(!root) return;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hoverMQ=matchMedia('(hover: hover) and (pointer: fine)');
+const RAMP=' .·:-=+*%#@'; // misma rampa que el ASCII de proyectos
+const cs=getComputedStyle(document.documentElement);
+const PAPER=cs.getPropertyValue('--paper').trim()||'#f6f5f1', RED=cs.getPropertyValue('--red').trim()||'#930500';
+const hash=(i,j)=>{const v=Math.sin(i*127.1+j*311.7)*43758.5453;return v-Math.floor(v)};
+const plans=[...root.querySelectorAll('.plan')];
+
+const api=plans.map(plan=>{
+  const btn=plan.querySelector('.plan-btn'), cv=plan.querySelector('.plan-ascii');
+  const dens=parseFloat(plan.dataset.density)||.5;
+  const st={open:false,pinned:false,visible:false,shown:0,raf:0,last:0,cols:0,rows:0,dpr:1,field:null};
+  const CW=7, CH=11;
+
+  function setup(){
+    const r=cv.getBoundingClientRect(); if(!r.width) return false;
+    st.dpr=Math.min(devicePixelRatio||1,2);
+    cv.width=Math.round(r.width*st.dpr); cv.height=Math.round(r.height*st.dpr);
+    st.cols=Math.floor(r.width/CW); st.rows=Math.floor(r.height/CH);
+    st.field=new Float32Array(st.cols*st.rows);
+    const asp=st.cols*CW/(st.rows*CH);
+    for(let y=0;y<st.rows;y++)for(let x=0;x<st.cols;x++){
+      const u=(x+.5)/st.cols, v=(y+.5)/st.rows;
+      const dx=Math.abs(u-.8)*asp, dy=Math.abs(v-.5);
+      const star=Math.max(0,1-(Math.sqrt(dx)+Math.sqrt(dy))*1.25); // destello
+      st.field[y*st.cols+x]=Math.min(1,u*.72+star*1.1);              // degradado de trama
+    }
+    return true;
+  }
+  function draw(){
+    if(!st.field) return;
+    const k=cv.getContext('2d'), p=st.shown;
+    k.setTransform(st.dpr,0,0,st.dpr,0,0);
+    k.clearRect(0,0,cv.width,cv.height);
+    k.font='500 10px "JetBrains Mono", monospace'; k.textBaseline='top';
+    for(let y=0;y<st.rows;y++)for(let x=0;x<st.cols;x++){
+      const h=hash(x,y), f=st.field[y*st.cols+x];
+      let ch='', a=1, red=false;
+      if(h<p){ const ci=Math.min(RAMP.length-1,Math.floor(Math.min(1,f*dens)*RAMP.length)); ch=RAMP[ci]; red=f*dens>.92; a=.85; }
+      else if(h<p+.12&&p>0&&p<1){ ch=RAMP[1+Math.floor(hash(y+7,x+3+p*9)*(RAMP.length-1))]; a=.55; }
+      else if(f>.6&&h>.62){ ch='·'; a=.28; }
+      if(!ch||ch===' ') continue;
+      k.globalAlpha=a; k.fillStyle=red?RED:PAPER;
+      k.fillText(ch,x*CW,y*CH);
+    }
+    k.globalAlpha=1;
+  }
+  function tick(now){
+    const target=st.open?1:0, dt=Math.min(64,now-(st.last||now)); st.last=now;
+    st.shown+= Math.sign(target-st.shown)*dt/650;
+    if((target-st.shown)*(target?1:-1)<=0) st.shown=target;
+    draw();
+    st.raf = st.shown!==target&&st.visible ? requestAnimationFrame(tick) : 0;
+    if(!st.raf) st.last=0;
+  }
+  function animate(){
+    cancelAnimationFrame(st.raf); st.raf=0; st.last=0;
+    if(reduce||!st.visible){ st.shown=st.open?1:0; draw(); return; }
+    st.raf=requestAnimationFrame(tick);
+  }
+  function set(open){
+    if(st.open===open) return;
+    st.open=open; btn.setAttribute('aria-expanded',String(open));
+    plan.classList.toggle('is-open',open); animate();
+  }
+  function pin(p){ st.pinned=p; plan.classList.toggle('is-pinned',p); }
+
+  btn.addEventListener('click',()=>{
+    if(hoverMQ.matches){ pin(!st.pinned); set(st.pinned); }   // escritorio: clic/Enter/Espacio fija o libera
+    else { set(!st.open); pin(st.open); }                    // táctil: un tap abre, otro cierra
+  });
+  plan.addEventListener('mouseenter',()=>{ if(hoverMQ.matches) set(true) });
+  plan.addEventListener('mouseleave',()=>{ if(hoverMQ.matches&&!st.pinned) set(false) });
+
+  return {plan,st,setup,draw,animate,close(){pin(false);set(false)}};
+});
+
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') api.forEach(a=>a.st.open&&a.close()) });
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  const a=api.find(x=>x.plan===e.target); a.st.visible=e.isIntersecting;
+  if(e.isIntersecting){ if(!a.st.field) a.setup(); a.animate(); }
+}),{rootMargin:'60px'});
+api.forEach(a=>io.observe(a.plan));
+
+let rt=0;
+addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(()=>api.forEach(a=>{ if(a.setup()) a.draw() }),150) });
+document.fonts?.ready.then(()=>api.forEach(a=>{ if(a.st.field) a.draw() }));
 })();
 </script>
 </body>
